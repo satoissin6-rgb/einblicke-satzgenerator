@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef"><title>Einblicke | Satzgenerator</title>
+<style>
+:root{--ink:#1d2b3a;--muted:#718092;--blue:#315f91;--deep:#24476b;--paper:#fff;--bg:#f5f4ef;--line:#e5e9ee;--gold:#d5a743;--shadow:0 20px 55px #23354a12}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#e8eff4 0,transparent 34%),var(--bg);color:var(--ink);font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}.shell{width:min(900px,calc(100% - 32px));margin:0 auto;padding:30px 0 42px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:700;letter-spacing:.04em}.mark{width:38px;height:38px;border-radius:13px;background:var(--deep);color:white;display:grid;place-items:center;font:20px Georgia,serif}.tag{font-size:12px;color:var(--muted);background:#fff9;border:1px solid var(--line);padding:8px 12px;border-radius:99px}.intro{margin:0 0 26px}.eyebrow{color:var(--blue);font-weight:700;font-size:12px;letter-spacing:.15em;text-transform:uppercase}.intro h1{font:500 clamp(32px,5vw,47px) Georgia,"Yu Mincho",serif;letter-spacing:-.035em;margin:9px 0 8px}.intro p{color:var(--muted);margin:0;font-size:15px;line-height:1.75}.card{background:var(--paper);border:1px solid #e8ebee;border-radius:24px;box-shadow:var(--shadow);padding:clamp(24px,5vw,44px)}.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:27px}.question-no{font-size:13px;color:var(--muted);font-weight:600}.question-no strong{color:var(--ink);font-size:15px}.kind{font-size:12px;color:#657589;background:#f2f5f7;padding:8px 12px;border-radius:99px}.label{font-size:11px;color:var(--blue);letter-spacing:.15em;text-transform:uppercase;font-weight:750;margin-bottom:12px}.ja{font-size:clamp(20px,3vw,27px);line-height:1.85;font-weight:550;letter-spacing:.01em;margin:0;min-height:96px}.divider{border:0;border-top:1px solid var(--line);margin:26px 0 22px}.answer{display:none;animation:appear .25s ease}.answer.show{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.de{font:500 clamp(22px,4vw,31px) Georgia,"Yu Mincho",serif;line-height:1.65;letter-spacing:.005em;margin:0 0 13px;overflow-wrap:anywhere}.answer-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.grammar{font-size:12px;font-weight:700;color:#315f91;background:#edf4fa;border-radius:99px;padding:7px 11px}.count{font-size:12px;color:var(--muted)}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}.hint{font-size:12px;line-height:1.6;color:#8793a0;max-width:60%}.btn{border:0;border-radius:12px;background:var(--deep);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:13px 20px;cursor:pointer;transition:.16s}.btn:hover:not(:disabled){background:#1a3858;transform:translateY(-1px)}.btn:focus-visible{outline:3px solid #7ca6cb;outline-offset:2px}.btn:disabled{opacity:.38;cursor:not-allowed}.btn.secondary{background:#f1f4f6;color:#42566c}.btn.secondary:hover:not(:disabled){background:#e7edf1}.foot{text-align:center;font-size:11px;line-height:1.7;color:#8c98a4;margin-top:18px}.refresh{font-size:12px;color:var(--blue);background:none;border:0;cursor:pointer;padding:6px}.refresh:hover{text-decoration:underline}@media(max-width:620px){.shell{padding-top:20px}.top{margin-bottom:27px}.card{border-radius:20px}.ja{min-height:112px}.actions{align-items:flex-end}.hint{max-width:54%}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><div class="mark">S</div><span>Einblicke · WORTSCHATZ</span></div><div class="tag">A–F · Satzgenerator</div></header>
+<section class="intro"><div class="eyebrow">DEUTSCH · A–F</div><h1>Satzgenerator</h1><p>日本語訳からドイツ語文を考えてみましょう。<br>「解答例」を押すと、文と時制・文法が表示されます。</p></section>
+<section class="card" aria-live="polite">
+<div class="meta"><div class="question-no">出題 <strong id="number">1</strong></div><div class="kind">日本語訳から考える</div></div>
+<div class="label">日本語訳</div><p class="ja" id="japanese"></p>
+<hr class="divider">
+<div class="answer" id="answer"><div class="label">解答例</div><p class="de" id="german"></p><div class="answer-meta"><span class="grammar" id="grammar"></span><span class="count" id="count"></span></div></div>
+<div class="actions"><span class="hint" id="hint">解答例を見る前に、ドイツ語の文を考えてみてください。</span><div><button class="btn secondary" id="next" disabled>次へ　→</button><button class="btn" id="reveal">解答例</button></div></div>
+</section>
+<div class="foot">単語帳A〜Fの語彙を中心に生成 · すべて5語以上 · 過去形／現在完了形／受動態</div>
+</main>
+<script>
+const frames=[
+ {s:'Die Frau',sj:'女性',o:'den Arzt',inf:'besuchen',pp:'besucht',objJa:'医師を訪ねる',objMust:'医師を訪ねなければならなかった',objCould:'医師を訪ねることができた',objWant:'医師を訪ねようとした',perfJa:'医師を訪ねた',pSub:'Der Arzt',pSubJa:'医師',agent:'von der Frau',agentJa:'女性',pPart:'besucht',pJa:'訪問された',loc:[['im Büro','事務所で'],['am Bahnhof','駅で']]},
+ {s:'Der Chef',sj:'上司',o:'das Angebot',inf:'annehmen',pp:'angenommen',objJa:'申し出を受け入れる',objMust:'申し出を受け入れなければならなかった',objCould:'申し出を受け入れることができた',objWant:'申し出を受け入れようとした',perfJa:'申し出を受け入れた',pSub:'Das Angebot',pSubJa:'申し出',agent:'von dem Chef',agentJa:'上司',pPart:'angenommen',pJa:'受け入れられた',loc:[['im Büro','事務所で'],['bei der Arbeit','仕事中に']]},
+ {s:'Der Fotograf',sj:'カメラマン',o:'die Familie',inf:'fotografieren',pp:'fotografiert',objJa:'家族を撮影する',objMust:'家族を撮影しなければならなかった',objCould:'家族を撮影することができた',objWant:'家族を撮影しようとした',perfJa:'家族を撮影した',pSub:'Die Familie',pSubJa:'家族',agent:'von dem Fotografen',agentJa:'カメラマン',pPart:'fotografiert',pJa:'撮影された',loc:[['am Bahnhof','駅で'],['im Büro','事務所で']]},
+ {s:'Die Ärztin',sj:'女性医師',o:'die Frau',inf:'betreuen',pp:'betreut',objJa:'女性の世話をする',objMust:'女性の世話をしなければならなかった',objCould:'女性の世話をすることができた',objWant:'女性の世話をしようとした',perfJa:'女性の世話をした',pSub:'Die Frau',pSubJa:'女性',agent:'von der Ärztin',agentJa:'女性医師',pPart:'betreut',pJa:'世話をされた',loc:[['im Büro','事務所で'],['bei der Arbeit','仕事中に']]},
+ {s:'Die Freundin',sj:'女友達',o:'das Buch',inf:'abholen',pp:'abgeholt',objJa:'本を取りに行く',objMust:'本を取りに行かなければならなかった',objCould:'本を取りに行くことができた',objWant:'本を取りに行こうとした',perfJa:'本を受け取りに行った',pSub:'Das Buch',pSubJa:'本',agent:'von der Freundin',agentJa:'女友達',pPart:'abgeholt',pJa:'受け取られた',loc:[['am Bahnhof','駅で'],['im Büro','事務所で']]},
+ {s:'Die Firma',sj:'会社',o:'das Fahrrad',inf:'bauen',pp:'gebaut',objJa:'自転車を作る',objMust:'自転車を作らなければならなかった',objCould:'自転車を作ることができた',objWant:'自転車を作ろうとした',perfJa:'自転車を作った',pSub:'Das Fahrrad',pSubJa:'自転車',agent:'von der Firma',agentJa:'会社',pPart:'gebaut',pJa:'作られた',loc:[['bei der Arbeit','仕事中に']]},
+ {s:'Die Frau',sj:'女性',o:'die Frage',inf:'beantworten',pp:'beantwortet',objJa:'質問に答える',objMust:'質問に答えなければならなかった',objCould:'質問に答えることができた',objWant:'質問に答えようとした',perfJa:'質問に答えた',pSub:'Die Frage',pSubJa:'質問',agent:'von der Frau',agentJa:'女性',pPart:'beantwortet',pJa:'答えられた',loc:[['im Büro','事務所で'],['bei der Arbeit','仕事中に']]},
+ {s:'Der Chef',sj:'上司',o:'den Auftrag',inf:'erledigen',pp:'erledigt',objJa:'依頼を片付ける',objMust:'依頼を片付けなければならなかった',objCould:'依頼を片付けることができた',objWant:'依頼を片付けようとした',perfJa:'依頼を片付けた',pSub:'Der Auftrag',pSubJa:'依頼',agent:'von dem Chef',agentJa:'上司',pPart:'erledigt',pJa:'片付けられた',loc:[['im Büro','事務所で'],['bei der Arbeit','仕事中に']]},
+ {s:'Die Familie',sj:'家族',o:'den Film',inf:'bestellen',pp:'bestellt',objJa:'映画を注文する',objMust:'映画を注文しなければならなかった',objCould:'映画を注文することができた',objWant:'映画を注文しようとした',perfJa:'映画を注文した',pSub:'Der Film',pSubJa:'映画',agent:'von der Familie',agentJa:'家族',pPart:'bestellt',pJa:'注文された',loc:[['im Büro','事務所で']]}
+];
+const modals=[{de:'musste',key:'objMust'},{de:'konnte',key:'objCould'},{de:'wollte',key:'objWant'}];
+const direct=[
+ {de:'Die Familie arbeitete abends im Büro.',ja:'家族は夕方、事務所で働いた。',type:'過去形（Präteritum）'},
+ {de:'Der Arzt blieb abends am Bahnhof.',ja:'医師は夕方、駅にとどまった。',type:'過去形（Präteritum）'},
+ {de:'Die Freundin kam abends am Bahnhof an.',ja:'女友達は夕方、駅に到着した。',type:'過去形（Präteritum）'},
+ {de:'Der Bus fuhr abends vom Bahnhof ab.',ja:'バスは夕方、駅を出発した。',type:'過去形（Präteritum）'},
+ {de:'Die Familie reiste abends mit dem Bus ab.',ja:'家族は夕方、バスで出発した。',type:'過去形（Präteritum）'},
+ {de:'Die Freundin stieg abends am Bahnhof ein.',ja:'女友達は夕方、駅で乗車した。',type:'過去形（Präteritum）'},
+ {de:'Der Fotograf blieb abends im Büro.',ja:'カメラマンは夕方、事務所にとどまった。',type:'過去形（Präteritum）'},
+ {de:'Der Bus kam abends am Bahnhof an.',ja:'バスは夕方、駅に到着した。',type:'過去形（Präteritum）'}
+];
+let current=null,lastKey='',number=0,revealed=false;
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function makeSentence(){
+ const f=pick(frames),loc=pick(f.loc),time=Math.random()<.38?{de:'abends ',ja:'夕方に'}:{de:'',ja:''};
+ const form=pick(['modal','perfect','passive','direct']);
+ if(form==='direct')return pick(direct);
+ if(form==='modal'){
+  const m=pick(modals);return{de:`${f.s} ${m.de} ${time.de}${loc[0]} ${f.o} ${f.inf}.`,ja:`${f.sj}は${time.ja}${loc[1]}${f[m.key]}。`,type:'過去形（話法の助動詞）'};
+ }
+ if(form==='perfect')return{de:`${f.s} hat ${time.de}${loc[0]} ${f.o} ${f.pp}.`,ja:`${f.sj}は${time.ja}${loc[1]}${f.perfJa}。`,type:'現在完了形（Perfekt）'};
+ return{de:`${f.pSub} wurde ${time.de}${loc[0]} ${f.agent} ${f.pPart}.`,ja:`${f.pSubJa}は${time.ja}${loc[1]}${f.agentJa}によって${f.pJa}。`,type:'受動態（Passiv）'};
+}
+function next(){let n=makeSentence(),tries=0;while(n.de===lastKey&&tries++<10)n=makeSentence();current=n;lastKey=n.de;number++;revealed=false;$('number').textContent=number;$('japanese').textContent=n.ja;$('german').textContent='';$('grammar').textContent='';$('count').textContent='';$('answer').classList.remove('show');$('reveal').disabled=false;$('next').disabled=true;$('hint').textContent='解答例を見る前に、ドイツ語の文を考えてみてください。'}
+function reveal(){if(revealed)return;revealed=true;$('german').textContent=current.de;$('grammar').textContent=current.type;$('count').textContent='語数：'+current.de.replace(/[.!?]$/,'').split(/\s+/).length+'語';$('answer').classList.add('show');$('reveal').disabled=true;$('next').disabled=false;$('hint').textContent='文の形を確認したら、次の日本語訳へ進みましょう。'}
+$('next').addEventListener('click',next);$('reveal').addEventListener('click',reveal);next();
+</script></body></html>
